@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EstateNova — Premium Properties in Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f8f5ef;
+  --cream2:#f2ede4;
+  --sand:#e8dfd0;
+  --warm:#c9b99a;
+  --charcoal:#1c1c1e;
+  --charcoal2:#2d2d2f;
+  --brown:#5c4a32;
+  --gold:#b8953a;
+  --gold2:#d4af6b;
+  --text:#1c1c1e;
+  --muted:#8a7d6e;
+  --border:#e0d8cc;
+  --border2:#cfc5b5;
+  --white:#ffffff;
+  --green:#2d7a4f;
+  --red:#c0392b;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--charcoal);color:rgba(255,255,255,0.5);
+  padding:9px 60px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:500;letter-spacing:.3px;
+}
+.tb-left{display:flex;gap:24px;align-items:center}
+.tb-left a{color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:5px}
+.tb-left a:hover{color:#fff}
+.tb-right{display:flex;gap:18px}
+.tb-right a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:11px;transition:color .2s}
+.tb-right a:hover{color:rgba(255,255,255,0.8)}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(248,245,239,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 60px;height:68px;
+  display:flex;align-items:center;gap:0;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:var(--charcoal);
+  letter-spacing:-.5px;text-decoration:none;
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.nav-logo-mark{
+  width:34px;height:34px;background:var(--charcoal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;border-radius:4px;
+}
+.nav-logo span{color:var(--gold)}
+.nav-mid{
+  display:flex;gap:0;list-style:none;
+  margin:0 auto;
+}
+.nav-mid a{
+  font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;padding:8px 20px;
+  border-radius:6px;transition:all .2s;letter-spacing:.2px;
+}
+.nav-mid a:hover,.nav-mid a.active{color:var(--charcoal)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-tel{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--charcoal);
+  text-decoration:none;
+}
+.nav-tel-icon{
+  width:32px;height:32px;background:var(--charcoal);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.nav-cta{
+  background:var(--charcoal);color:#fff;
+  padding:10px 22px;border-radius:7px;
+  font-size:13px;font-weight:600;
+  text-decoration:none;transition:all .2s;
+  display:inline-flex;align-items:center;gap:6px;letter-spacing:.3px;
+  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+.nav-cta:hover{background:var(--gold);color:#fff;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 105px);position:relative;overflow:hidden;
+}
+.hero-left{
+  background:var(--charcoal);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 60px;position:relative;overflow:hidden;
+}
+/* geometric pattern */
+.hero-left::before{
+  content:'';position:absolute;top:-120px;right:-120px;
+  width:400px;height:400px;border-radius:50%;
+  border:80px solid rgba(255,255,255,0.03);
+}
+.hero-left::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;
+  width:300px;height:300px;border-radius:50%;
+  border:50px solid rgba(184,149,58,0.08);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(184,149,58,0.12);border:1px solid rgba(184,149,58,0.25);
+  padding:6px 16px;border-radius:3px;width:fit-content;
+  font-size:11px;font-weight:600;color:var(--gold2);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;
+}
+.hero-eyebrow-dot{width:5px;height:5px;background:var(--gold2);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,5.5vw,82px);
+  font-weight:300;line-height:1.05;
+  color:#fff;letter-spacing:-1px;margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero h1 strong{font-weight:600;display:block}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,0.38);
+  line-height:1.85;max-width:380px;margin-bottom:44px;font-weight:300;
+}
+.hero-stats{display:flex;gap:36px;margin-bottom:44px}
+.hstat{}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:600;color:#fff;
+  line-height:1;margin-bottom:4px;letter-spacing:-1px;
+}
+.hstat-num span{color:var(--gold2)}
+.hstat-label{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:1px;text-transform:uppercase}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:#fff;padding:14px 32px;border-radius:7px;
+  font-size:14px;font-weight:600;text-decoration:none;
+  transition:all .25s;display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,149,58,0.35)}
+.btn-ghost-d{
+  border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.6);
+  padding:14px 28px;border-radius:7px;font-size:14px;font-weight:500;
+  text-decoration:none;transition:all .2s;
+}
+.btn-ghost-d:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-grid{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  height:100%;gap:3px;
+}
+.hero-img{
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
+  transition:transform .4s ease;cursor:pointer;
+}
+.hero-img:hover{transform:scale(1.03)}
+.hi1{background:linear-gradient(160deg,#2c3e50,#3d5165);grid-row:1/3}
+.hi2{background:linear-gradient(160deg,#8b7355,#6b5a42)}
+.hi3{background:linear-gradient(160deg,#4a5568,#2d3748)}
+.hero-img-label{
+  position:absolute;bottom:14px;left:14px;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);
+  color:#fff;font-size:11px;font-weight:600;letter-spacing:.5px;
+  padding:5px 12px;border-radius:3px;text-transform:uppercase;
+}
+.hero-price-tag{
+  position:absolute;top:14px;right:14px;
+  background:rgba(184,149,58,0.9);color:#fff;
+  font-size:12px;font-weight:700;padding:6px 12px;border-radius:3px;
+}
+
+/* ── SEARCH BAR ── */
+.search-section{
+  background:var(--white);
+  box-shadow:0 8px 40px rgba(0,0,0,0.12);
+  margin:0 60px;margin-top:-36px;position:relative;z-index:10;
+  border-radius:10px;padding:28px 32px;
+  border:1px solid var(--border);
+}
+.search-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.stab{
+  padding:10px 24px;font-size:13px;font-weight:600;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  cursor:pointer;transition:all .2s;color:var(--muted);
+  background:none;border-top:none;border-left:none;border-right:none;
+  font-family:'DM Sans',sans-serif;
+}
+.stab.active{color:var(--charcoal);border-bottom-color:var(--charcoal)}
+.search-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:14px;align-items:end}
+.sf{}
+.sf-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.sf-input,.sf-select{
+  width:100%;padding:11px 14px;
+  background:var(--cream);border:1.5px solid var(--border);
+  color:var(--text);font-size:14px;border-radius:7px;
+  outline:none;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.sf-input:focus,.sf-select:focus{border-color:var(--charcoal);background:#fff}
+.sf-input::placeholder{color:var(--warm)}
+.search-btn{
+  background:var(--charcoal);color:#fff;
+  padding:12px 28px;border-radius:7px;border:none;
+  font-size:14px;font-weight:600;cursor:pointer;
+  white-space:nowrap;transition:all .2s;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:7px;
+}
+.search-btn:hover{background:var(--gold)}
+
+/* ── SECTIONS ── */
+.section{padding:88px 60px}
+.sec-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);font-weight:400;
+  letter-spacing:-1.5px;line-height:1.05;margin-bottom:12px;color:var(--charcoal);
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:52px;font-weight:300}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:44px}
+.see-all{
+  font-size:13px;font-weight:600;color:var(--muted);
+  text-decoration:none;display:flex;align-items:center;gap:5px;
+  border-bottom:1.5px solid var(--border2);padding-bottom:2px;
+  transition:all .2s;letter-spacing:.3px;
+}
+.see-all:hover{color:var(--charcoal);border-color:var(--charcoal)}
+
+/* ── FILTERS ── */
+.filter-bar{
+  display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;align-items:center;
+}
+.filter-chip{
+  padding:8px 20px;border-radius:5px;
+  font-size:12px;font-weight:600;letter-spacing:.3px;
+  border:1.5px solid var(--border);background:var(--white);
+  color:var(--muted);cursor:pointer;transition:all .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.filter-chip:hover,.filter-chip.active{
+  background:var(--charcoal);border-color:var(--charcoal);color:#fff;
+}
+.sort-select{
+  margin-left:auto;padding:8px 14px;border-radius:5px;
+  font-size:12px;font-weight:600;border:1.5px solid var(--border);
+  background:var(--white);color:var(--text);cursor:pointer;
+  font-family:'DM Sans',sans-serif;outline:none;
+}
+
+/* ── PROPERTY CARDS ── */
+.props-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prop-card{
+  background:var(--white);border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);transition:all .35s;cursor:pointer;
+}
+.prop-card:hover{transform:translateY(-6px);box-shadow:0 20px 52px rgba(28,28,30,0.12);border-color:var(--border2)}
+.prop-img{
+  height:220px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.prop-emoji{font-size:72px;transition:transform .4s}
+.prop-card:hover .prop-emoji{transform:scale(1.08)}
+.pb1{background:linear-gradient(145deg,#2c3e50,#34495e)}
+.pb2{background:linear-gradient(145deg,#8b7355,#705c3d)}
+.pb3{background:linear-gradient(145deg,#1a3a4a,#2c5f6e)}
+.pb4{background:linear-gradient(145deg,#4a3728,#6b5040)}
+.pb5{background:linear-gradient(145deg,#2d4a2d,#3d6e3d)}
+.pb6{background:linear-gradient(145deg,#3a2d4a,#5a4570)}
+.pb7{background:linear-gradient(145deg,#1c2e4a,#2a4470)}
+.pb8{background:linear-gradient(145deg,#4a3a1c,#7a6030)}
+.pb9{background:linear-gradient(145deg,#2a1c3a,#4a3060)}
+.prop-status{
+  position:absolute;top:12px;left:12px;
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 12px;border-radius:3px;
+}
+.ps-sale{background:rgba(28,28,30,0.85);color:#fff;backdrop-filter:blur(4px)}
+.ps-rent{background:rgba(184,149,58,0.9);color:#fff}
+.ps-new{background:rgba(45,122,79,0.9);color:#fff}
+.ps-hot{background:rgba(192,57,43,0.85);color:#fff}
+.prop-wish{
+  position:absolute;top:12px;right:12px;
+  width:32px;height:32px;background:rgba(255,255,255,0.9);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;transition:all .2s;border:none;
+  backdrop-filter:blur(4px);
+}
+.prop-wish:hover{transform:scale(1.15);background:#fff}
+.prop-wish.saved{background:#fff0ee}
+.prop-img-count{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(0,0,0,0.5);color:#fff;backdrop-filter:blur(4px);
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:3px;
+}
+.prop-body{padding:18px 20px 22px}
+.prop-type{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.prop-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;line-height:1.25;margin-bottom:6px;color:var(--charcoal);
+}
+.prop-loc{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:14px;font-weight:500}
+.prop-specs{
+  display:flex;gap:16px;padding:12px 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:14px;
+}
+.pspec{text-align:center;flex:1}
+.pspec-val{font-size:15px;font-weight:700;color:var(--charcoal);margin-bottom:2px}
+.pspec-label{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.prop-footer{display:flex;align-items:center;justify-content:space-between}
+.prop-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:var(--charcoal);letter-spacing:-.5px;
+}
+.prop-price-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.prop-contact-btn{
+  background:var(--charcoal);color:#fff;border:none;
+  padding:9px 18px;border-radius:6px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.prop-contact-btn:hover{background:var(--gold)}
+
+/* ── FEATURED LARGE ── */
+.featured-section{background:var(--charcoal);padding:88px 60px}
+.featured-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.featured-img{
+  height:520px;display:flex;align-items:center;justify-content:center;
+  font-size:100px;position:relative;
+  background:linear-gradient(145deg,#2c3e50,#1a252f);overflow:hidden;
+}
+.featured-img::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 60%,var(--charcoal2));
+}
+.featured-info{
+  background:var(--charcoal2);
+  padding:52px 48px;display:flex;flex-direction:column;justify-content:center;
+}
+.fi-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.fi-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold2)}
+.fi-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,3vw,46px);font-weight:400;
+  color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:14px;
+}
+.fi-title em{font-style:italic;color:var(--gold2)}
+.fi-loc{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:28px;display:flex;align-items:center;gap:6px}
+.fi-specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px}
+.fi-spec{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+  border-radius:8px;padding:14px 16px;
+}
+.fi-spec-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;margin-bottom:3px}
+.fi-spec-label{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:.5px;text-transform:uppercase}
+.fi-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:600;color:var(--gold2);
+  letter-spacing:-1.5px;margin-bottom:4px;
+}
+.fi-price-sub{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:28px}
+.fi-btns{display:flex;gap:10px}
+.fi-btn-primary{
+  background:var(--gold);color:#fff;padding:13px 28px;border-radius:7px;
+  font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.fi-btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.fi-btn-ghost{
+  border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);
+  padding:13px 22px;border-radius:7px;font-size:13px;font-weight:500;
+  background:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.fi-btn-ghost:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+
+/* ── AREAS ── */
+.areas-section{background:var(--cream2)}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.area-card{
+  border-radius:10px;overflow:hidden;position:relative;
+  height:200px;cursor:pointer;display:flex;align-items:flex-end;
+  transition:all .3s;border:1px solid var(--border);
+}
+.area-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(28,28,30,0.15)}
+.area-bg{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:56px;transition:transform .4s;
+}
+.area-card:hover .area-bg{transform:scale(1.07)}
+.ab1{background:linear-gradient(160deg,#2c3e50,#4a6280)}
+.ab2{background:linear-gradient(160deg,#8b6543,#c4935a)}
+.ab3{background:linear-gradient(160deg,#2d5a4a,#4a8a70)}
+.ab4{background:linear-gradient(160deg,#4a3560,#7a5a9e)}
+.ab5{background:linear-gradient(160deg,#1a3a4a,#2c5f72)}
+.ab6{background:linear-gradient(160deg,#5a3a1a,#906030)}
+.ab7{background:linear-gradient(160deg,#2a4040,#456060)}
+.ab8{background:linear-gradient(160deg,#4a2a30,#7a4550)}
+.area-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 60%);
+}
+.area-body{position:relative;z-index:1;padding:16px}
+.area-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:3px}
+.area-count{font-size:11px;color:rgba(255,255,255,0.55);font-weight:500}
+
+/* ── AGENTS ── */
+.agents-section{background:var(--white)}
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.agent-card{
+  background:var(--cream);border:1px solid var(--border);border-radius:10px;
+  padding:28px 22px;text-align:center;transition:all .3s;cursor:pointer;
+}
+.agent-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(28,28,30,0.1);border-color:var(--border2)}
+.agent-av{
+  width:74px;height:74px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  margin:0 auto 14px;border:3px solid var(--sand);
+}
+.aa1{background:linear-gradient(135deg,#2c3e50,#4a6280)}
+.aa2{background:linear-gradient(135deg,#8b6543,#c4935a)}
+.aa3{background:linear-gradient(135deg,#2d5a4a,#4a8a70)}
+.aa4{background:linear-gradient(135deg,#4a3560,#7a5a9e)}
+.agent-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--charcoal);margin-bottom:4px}
+.agent-spec{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.agent-stats{display:flex;gap:0;justify-content:center;margin-bottom:16px}
+.astat{flex:1;border-right:1px solid var(--border)}
+.astat:last-child{border-right:none}
+.astat-val{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--charcoal)}
+.astat-lbl{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.agent-stars{font-size:12px;color:var(--gold);margin-bottom:14px}
+.agent-contact-btn{
+  display:block;width:100%;padding:10px;background:var(--charcoal);color:#fff;
+  border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .2s;font-family:'DM Sans',sans-serif;text-decoration:none;
+}
+.agent-contact-btn:hover{background:var(--gold)}
+
+/* ── STATS ── */
+.stats-section{
+  background:var(--charcoal);padding:72px 60px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+}
+.stat-item{
+  text-align:center;padding:28px;
+  border-right:1px solid rgba(255,255,255,0.07);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;color:#fff;line-height:1;
+  margin-bottom:8px;letter-spacing:-2px;
+}
+.stat-num span{color:var(--gold2)}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+
+/* ── TESTIMONIALS ── */
+.testi-section{background:var(--cream2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testi-card{
+  background:var(--white);border-radius:10px;padding:30px 28px;
+  border:1px solid var(--border);transition:all .3s;
+}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(28,28,30,0.09);border-color:var(--border2)}
+.tquote{font-size:40px;color:var(--gold2);line-height:1;margin-bottom:12px;font-family:'Cormorant Garamond',serif}
+.ttext{font-size:14px;color:#555;line-height:1.85;margin-bottom:22px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px}
+.tuser{display:flex;align-items:center;gap:12px}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ta1{background:linear-gradient(135deg,#2c3e50,#4a6280)}
+.ta2{background:linear-gradient(135deg,#8b6543,#c4935a)}
+.ta3{background:linear-gradient(135deg,#2d5a4a,#4a8a70)}
+.tuname{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--charcoal)}
+.tumeta{font-size:11px;color:var(--muted)}
+.tstars{color:var(--gold);font-size:13px;margin-top:2px}
+.tver{margin-left:auto;background:rgba(45,122,79,0.1);color:var(--green);font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px}
+
+/* ── CONTACT ── */
+.contact-section{
+  background:var(--white);padding:88px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:72px;
+}
+.contact-left{}
+.contact-cards{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.c-card{
+  background:var(--cream);border:1px solid var(--border);border-radius:9px;
+  padding:18px 22px;display:flex;gap:14px;align-items:center;
+  text-decoration:none;color:var(--text);transition:all .2s;
+}
+.c-card:hover{border-color:var(--charcoal);transform:translateX(5px);background:var(--sand)}
+.c-icon{
+  width:42px;height:42px;background:var(--charcoal);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.c-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.c-val{font-size:14px;font-weight:600}
+.cf-wrap{background:var(--cream);border-radius:14px;padding:40px;border:1px solid var(--border)}
+.cf-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--charcoal);margin-bottom:28px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.cf-field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.cf-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.cf-in,.cf-ta,.cf-sel{
+  background:var(--white);border:1.5px solid var(--border);
+  color:var(--text);padding:12px 14px;font-size:14px;
+  font-family:'DM Sans',sans-serif;border-radius:7px;outline:none;transition:all .2s;
+}
+.cf-in:focus,.cf-ta:focus,.cf-sel:focus{border-color:var(--charcoal);background:#fff}
+.cf-in::placeholder,.cf-ta::placeholder{color:var(--warm)}
+.cf-ta{resize:vertical;min-height:100px}
+.cf-sub{
+  width:100%;padding:14px;background:var(--charcoal);color:#fff;
+  border:none;border-radius:8px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;letter-spacing:.3px;
+}
+.cf-sub:hover{background:var(--gold)}
+.cf-sub:disabled{opacity:.6;cursor:not-allowed}
+.cf-msg{margin-top:12px;padding:12px 14px;border-radius:7px;font-size:13px;font-weight:600;display:none}
+.cf-msg.ok{background:rgba(45,122,79,0.08);color:var(--green);border:1px solid rgba(45,122,79,0.2)}
+.cf-msg.err{background:rgba(192,57,43,0.08);color:var(--red);border:1px solid rgba(192,57,43,0.2)}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);padding:72px 60px 32px}
+.ft-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:#fff;
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;text-decoration:none;
+}
+.ft-logo-mark{width:32px;height:32px;background:var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ft-logo span{color:var(--gold2)}
+.ft-desc{font-size:13px;color:rgba(255,255,255,0.25);line-height:1.85;max-width:240px;margin-bottom:22px}
+.ft-socs{display:flex;gap:8px}
+.ft-soc{
+  width:34px;height:34px;border-radius:6px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  text-decoration:none;transition:all .2s;
+}
+.ft-soc:hover{background:var(--gold)}
+.ft-col-t{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:18px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:13px;color:rgba(255,255,255,0.25);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#fff}
+.ft-bot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:28px;border-top:1px solid rgba(255,255,255,0.07);flex-wrap:wrap;gap:14px;
+}
+.ft-copy{font-size:12px;color:rgba(255,255,255,0.18);line-height:1.7}
+.ft-copy a{color:var(--gold2);text-decoration:none}
+.ft-certs{display:flex;gap:6px}
+.ft-cert{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.25);font-size:11px;font-weight:600;padding:4px 10px;border-radius:3px;letter-spacing:.5px}
+
+/* ── PROPERTY MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.prop-modal{
+  background:var(--white);border-radius:14px;
+  width:680px;max-width:96%;max-height:90vh;overflow-y:auto;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pm-img{
+  height:260px;display:flex;align-items:center;justify-content:center;
+  font-size:80px;position:relative;
+}
+.pm-body{padding:36px}
+.pm-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.pm-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--charcoal);margin-bottom:6px}
+.pm-loc{font-size:13px;color:var(--muted);margin-bottom:20px}
+.pm-specs{display:flex;gap:24px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:22px}
+.pms{text-align:center}
+.pms-val{font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:2px}
+.pms-lbl{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.pm-desc{font-size:14px;color:#666;line-height:1.85;margin-bottom:24px;font-family:'Cormorant Garamond',serif;font-size:16px}
+.pm-price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.pm-price{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--charcoal);letter-spacing:-1px}
+.pm-actions{display:flex;gap:10px}
+.pm-btn-primary{flex:1;padding:13px;background:var(--charcoal);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.pm-btn-primary:hover{background:var(--gold)}
+.pm-btn-ghost{flex:1;padding:13px;background:var(--cream);color:var(--charcoal);border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
+.pm-btn-ghost:hover{border-color:var(--charcoal)}
+.pm-close{position:absolute;top:14px;right:14px;width:34px;height:34px;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);border:none;border-radius:50%;cursor:pointer;font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pm-close:hover{background:rgba(0,0,0,0.7)}
+.pm-img-wrap{position:relative}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--charcoal);color:#fff;padding:12px 22px;border-radius:8px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:all .3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.25);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:1060px){
+  .topbar,.nav-mid{display:none}
+  nav{padding:0 20px}
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:60px 24px}
+  .search-section{margin:0 16px;margin-top:-28px;padding:20px}
+  .search-fields{grid-template-columns:1fr 1fr;gap:10px}
+  .section,.featured-section,.areas-section,.agents-section,.contact-section{padding:64px 20px}
+  .props-grid{grid-template-columns:1fr 1fr}
+  .featured-grid{grid-template-columns:1fr}
+  .featured-img{height:300px}
+  .areas-grid{grid-template-columns:1fr 1fr}
+  .agents-grid{grid-template-columns:1fr 1fr}
+  .stats-section{grid-template-columns:repeat(2,1fr);padding:56px 20px}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07)}
+  .testi-grid{grid-template-columns:1fr}
+  .contact-section{grid-template-columns:1fr;gap:40px}
+  footer{padding:56px 20px 28px}.ft-grid{grid-template-columns:1fr 1fr}
+  .cf-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <a href="tel:+918688496208">📞 +91 86884 96208</a>
+    <a href="https://wa.me/918688496208" target="_blank">💬 WhatsApp</a>
+    <a href="mailto:karthikeyanetha7@gmail.com">✉️ karthikeyanetha7@gmail.com</a>
+  </div>
+  <div class="tb-right">
+    <a href="#">Mon–Sat 9AM–7PM</a>
+    <a href="#">RERA Registered</a>
+    <a href="#">EN | HI | TE</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">🏛</div>
+    Estate<span>Nova</span>
+  </a>
+  <ul class="nav-mid">
+    <li><a href="#listings" class="active">Buy</a></li>
+    <li><a href="#listings">Rent</a></li>
+    <li><a href="#areas">Localities</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+918688496208" class="nav-tel">
+      <div class="nav-tel-icon">📞</div>
+      +91 86884 96208
+    </a>
+    <button class="nav-cta" onclick="scrollTo('#contact')">List Property →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Hyderabad's Most Trusted Agency</div>
+    <h1>
+      Find Your<br/>
+      <em>Dream</em><br/>
+      <strong>Home.</strong>
+    </h1>
+    <p class="hero-sub">Over 2,400 verified properties across Hyderabad's finest localities. Expert agents, transparent pricing, zero hidden costs.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">2,4<span>K+</span></div><div class="hstat-label">Properties</div></div>
+      <div class="hstat"><div class="hstat-num">1,8<span>K+</span></div><div class="hstat-label">Sold This Year</div></div>
+      <div class="hstat"><div class="hstat-num">98<span>%</span></div><div class="hstat-label">Client Satisfaction</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#listings" class="btn-gold">🔍 Explore Properties</a>
+      <a href="#contact" class="btn-ghost-d">Talk to an Agent</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img hi1">🏢
+        <div class="hero-img-label">HITEC City</div>
+        <div class="hero-price-tag">₹2.8 Cr</div>
+      </div>
+      <div class="hero-img hi2">🏠
+        <div class="hero-img-label">Gachibowli</div>
+        <div class="hero-price-tag">₹1.2 Cr</div>
+      </div>
+      <div class="hero-img hi3">🏗
+        <div class="hero-img-label">Banjara Hills</div>
+        <div class="hero-price-tag">₹4.5 Cr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-section">
+  <div class="search-tabs">
+    <button class="stab active" onclick="switchSearchTab(this,'buy')">Buy</button>
+    <button class="stab" onclick="switchSearchTab(this,'rent')">Rent</button>
+    <button class="stab" onclick="switchSearchTab(this,'plot')">Plots</button>
+    <button class="stab" onclick="switchSearchTab(this,'commercial')">Commercial</button>
+    <button class="stab" onclick="switchSearchTab(this,'pg')">PG / Co-living</button>
+  </div>
+  <div class="search-fields">
+    <div class="sf">
+      <div class="sf-label">Location</div>
+      <input class="sf-input" id="searchLoc" placeholder="Search locality, project or area..." oninput="liveSearch(this.value)"/>
+    </div>
+    <div class="sf">
+      <div class="sf-label">Property Type</div>
+      <select class="sf-select" id="searchType" onchange="filterProps()">
+        <option value="">Any Type</option>
+        <option value="flat">Flat / Apartment</option>
+        <option value="villa">Villa / House</option>
+        <option value="plot">Plot / Land</option>
+        <option value="commercial">Commercial</option>
+      </select>
+    </div>
+    <div class="sf">
+      <div class="sf-label">Budget</div>
+      <select class="sf-select" id="searchBudget" onchange="filterProps()">
+        <option value="">Any Budget</option>
+        <option value="50">Under ₹50 L</option>
+        <option value="100">Under ₹1 Cr</option>
+        <option value="200">Under ₹2 Cr</option>
+        <option value="500">Under ₹5 Cr</option>
+      </select>
+    </div>
+    <div class="sf">
+      <div class="sf-label">BHK</div>
+      <select class="sf-select" id="searchBHK" onchange="filterProps()">
+        <option value="">Any BHK</option>
+        <option value="1">1 BHK</option>
+        <option value="2">2 BHK</option>
+        <option value="3">3 BHK</option>
+        <option value="4">4+ BHK</option>
+      </select>
+    </div>
+    <button class="search-btn" onclick="filterProps()">🔍 Search</button>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<section class="section" id="listings" style="background:var(--cream)">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Properties</div>
+      <div class="sec-title">Latest <em>Listings</em></div>
+    </div>
+    <a href="#" class="see-all">View all 2,400+ →</a>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCat('all',this)">All</button>
+    <button class="filter-chip" onclick="filterCat('sale',this)">For Sale</button>
+    <button class="filter-chip" onclick="filterCat('rent',this)">For Rent</button>
+    <button class="filter-chip" onclick="filterCat('flat',this)">Flats</button>
+    <button class="filter-chip" onclick="filterCat('villa',this)">Villas</button>
+    <button class="filter-chip" onclick="filterCat('plot',this)">Plots</button>
+    <button class="filter-chip" onclick="filterCat('new',this)">New Launch</button>
+    <select class="sort-select" onchange="sortProps(this.value)">
+      <option value="">Sort: Featured</option>
+      <option value="low">Price: Low → High</option>
+      <option value="high">Price: High → Low</option>
+      <option value="area">Largest Area</option>
+    </select>
+  </div>
+  <div class="props-grid" id="propsGrid"></div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-section">
+  <div class="sec-eyebrow reveal" style="color:var(--gold2)">Featured Property</div>
+  <div class="sec-title reveal" style="color:#fff;margin-bottom:40px">Editor's <em>Pick</em></div>
+  <div class="featured-grid">
+    <div class="featured-img">
+      🏰
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--charcoal2))"></div>
+    </div>
+    <div class="featured-info">
+      <div class="fi-eyebrow">Premium Villa · For Sale</div>
+      <div class="fi-title">Prestige <em>Hillcrest</em><br/>Villa Estate</div>
+      <div class="fi-loc">📍 Jubilee Hills, Hyderabad — Road No. 45</div>
+      <div class="fi-specs">
+        <div class="fi-spec"><div class="fi-spec-val">5 BHK</div><div class="fi-spec-label">Bedrooms</div></div>
+        <div class="fi-spec"><div class="fi-spec-val">6,200 ft²</div><div class="fi-spec-label">Built Area</div></div>
+        <div class="fi-spec"><div class="fi-spec-val">2 BAs</div><div class="fi-spec-label">Bathrooms</div></div>
+        <div class="fi-spec"><div class="fi-spec-val">3 Car</div><div class="fi-spec-label">Parking</div></div>
+      </div>
+      <div class="fi-price">₹8.20 Cr</div>
+      <div class="fi-price-sub">₹13,225 / sq ft · RERA: P02400001234</div>
+      <div class="fi-btns">
+        <button class="fi-btn-primary" onclick="showToast('📞 Agent connecting: +91 86884 96208');openModal(PROPS[0])">Book Site Visit</button>
+        <a href="https://wa.me/918688496208?text=Hi, I'm interested in Prestige Hillcrest Villa at Jubilee Hills (₹8.20 Cr)" target="_blank" class="fi-btn-ghost">💬 WhatsApp Agent</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="section areas-section" id="areas">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Localities</div>
+      <div class="sec-title">Top <em>Areas</em> in Hyderabad</div>
+    </div>
+    <a href="#" class="see-all">All localities →</a>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card reveal" onclick="filterByArea('Gachibowli')"><div class="area-bg ab1">🏙</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Gachibowli</div><div class="area-count">340 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('HITEC City')"><div class="area-bg ab2">🏢</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">HITEC City</div><div class="area-count">285 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Banjara Hills')"><div class="area-bg ab3">🌳</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Banjara Hills</div><div class="area-count">198 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Jubilee Hills')"><div class="area-bg ab4">🏰</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Jubilee Hills</div><div class="area-count">172 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Kondapur')"><div class="area-bg ab5">🏘</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Kondapur</div><div class="area-count">224 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Madhapur')"><div class="area-bg ab6">🌆</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Madhapur</div><div class="area-count">191 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Nallagandla')"><div class="area-bg ab7">🏡</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Nallagandla</div><div class="area-count">143 properties</div></div></div>
+    <div class="area-card reveal" onclick="filterByArea('Kompally')"><div class="area-bg ab8">🌄</div><div class="area-overlay"></div><div class="area-body"><div class="area-name">Kompally</div><div class="area-count">118 properties</div></div></div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section class="section agents-section" id="agents">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Our Team</div>
+      <div class="sec-title">Expert <em>Agents</em></div>
+    </div>
+    <a href="#" class="see-all">All agents →</a>
+  </div>
+  <div class="agents-grid">
+    <div class="agent-card reveal">
+      <div class="agent-av aa1">👨‍💼</div>
+      <div class="agent-name">Ravi Kumar</div>
+      <div class="agent-spec">Luxury Villas</div>
+      <div class="agent-stats">
+        <div class="astat"><div class="astat-val">142</div><div class="astat-lbl">Sales</div></div>
+        <div class="astat"><div class="astat-val">8yr</div><div class="astat-lbl">Exp</div></div>
+      </div>
+      <div class="agent-stars">★★★★★ <span style="font-size:11px;color:var(--muted)">4.9 (87 reviews)</span></div>
+      <a href="https://wa.me/918688496208?text=Hi Ravi, I'd like to enquire about a property." target="_blank" class="agent-contact-btn">💬 Contact Ravi</a>
+    </div>
+    <div class="agent-card reveal">
+      <div class="agent-av aa2">👩‍💼</div>
+      <div class="agent-name">Priya Sharma</div>
+      <div class="agent-spec">Apartments · IT Corridor</div>
+      <div class="agent-stats">
+        <div class="astat"><div class="astat-val">218</div><div class="astat-lbl">Sales</div></div>
+        <div class="astat"><div class="astat-val">11yr</div><div class="astat-lbl">Exp</div></div>
+      </div>
+      <div class="agent-stars">★★★★★ <span style="font-size:11px;color:var(--muted)">4.9 (134 reviews)</span></div>
+      <a href="https://wa.me/918688496208?text=Hi Priya, I'd like to enquire about an apartment." target="_blank" class="agent-contact-btn">💬 Contact Priya</a>
+    </div>
+    <div class="agent-card reveal">
+      <div class="agent-av aa3">🧑‍💼</div>
+      <div class="agent-name">Arjun Reddy</div>
+      <div class="agent-spec">Plots · New Launches</div>
+      <div class="agent-stats">
+        <div class="astat"><div class="astat-val">96</div><div class="astat-lbl">Sales</div></div>
+        <div class="astat"><div class="astat-val">5yr</div><div class="astat-lbl">Exp</div></div>
+      </div>
+      <div class="agent-stars">★★★★★ <span style="font-size:11px;color:var(--muted)">4.8 (52 reviews)</span></div>
+      <a href="https://wa.me/918688496208?text=Hi Arjun, I'm interested in plots." target="_blank" class="agent-contact-btn">💬 Contact Arjun</a>
+    </div>
+    <div class="agent-card reveal">
+      <div class="agent-av aa4">👩‍💼</div>
+      <div class="agent-name">Divya Nair</div>
+      <div class="agent-spec">Commercial · NRI Desk</div>
+      <div class="agent-stats">
+        <div class="astat"><div class="astat-val">173</div><div class="astat-lbl">Sales</div></div>
+        <div class="astat"><div class="astat-val">9yr</div><div class="astat-lbl">Exp</div></div>
+      </div>
+      <div class="agent-stars">★★★★★ <span style="font-size:11px;color:var(--muted)">5.0 (98 reviews)</span></div>
+      <a href="https://wa.me/918688496208?text=Hi Divya, I'd like to discuss commercial property." target="_blank" class="agent-contact-btn">💬 Contact Divya</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item reveal"><div class="stat-num">2,4<span>K</span></div><div class="stat-label">Active Listings</div></div>
+  <div class="stat-item reveal"><div class="stat-num">18<span>K+</span></div><div class="stat-label">Happy Families</div></div>
+  <div class="stat-item reveal"><div class="stat-num">₹4,200<span>Cr+</span></div><div class="stat-label">Properties Sold</div></div>
+  <div class="stat-item reveal"><div class="stat-num">12<span>yr</span></div><div class="stat-label">In Business</div></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-section">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Client Stories</div>
+      <div class="sec-title">What Our <em>Clients</em> Say</div>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="tquote">"</div>
+      <div class="ttext">EstateNova made buying our dream 3BHK in Gachibowli seamless. Priya handled everything — loan, registration, interiors referral. Honestly the best real estate experience in Hyderabad.</div>
+      <div class="tuser"><div class="tav ta1">👨</div><div><div class="tuname">Kiran Reddy</div><div class="tumeta">Software Architect · Gachibowli</div><div class="tstars">★★★★★</div></div><div class="tver">✓ Verified</div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="tquote">"</div>
+      <div class="ttext">As an NRI I was nervous buying property remotely. Divya arranged virtual tours, coordinated with the builder and lawyers, and the deal closed in 3 weeks. Exceptional professionalism.</div>
+      <div class="tuser"><div class="tav ta2">👩</div><div><div class="tuname">Anjali Mehta</div><div class="tumeta">NRI Client · Dubai</div><div class="tstars">★★★★★</div></div><div class="tver">✓ Verified</div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="tquote">"</div>
+      <div class="ttext">Found a 200-yard plot in Kompally at the right price. Arjun was honest about pros and cons of every option — no pressure, no gimmicks. Highly recommend EstateNova to anyone.</div>
+      <div class="tuser"><div class="tav ta3">🧑</div><div><div class="tuname">Suresh Babu</div><div class="tumeta">Business Owner · Kompally</div><div class="tstars">★★★★★</div></div><div class="tver">✓ Verified</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="sec-eyebrow reveal">Get in Touch</div>
+    <div class="sec-title reveal">Talk to an <em>Expert</em></div>
+    <p class="reveal" style="font-size:14px;color:var(--muted);line-height:1.85;max-width:380px;margin-top:12px">Whether you're buying, selling or renting — our expert agents are ready to help. We respond within 2 hours.</p>
+    <div class="contact-cards">
+      <a href="tel:+918688496208" class="c-card reveal"><div class="c-icon">📞</div><div><div class="c-lbl">Phone</div><div class="c-val">+91 86884 96208</div></div></a>
+      <a href="https://wa.me/918688496208" target="_blank" class="c-card reveal"><div class="c-icon">💬</div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+91 86884 96208</div></div></a>
+      <a href="mailto:karthikeyanetha7@gmail.com" class="c-card reveal"><div class="c-icon">✉️</div><div><div class="c-lbl">Email</div><div class="c-val">karthikeyanetha7@gmail.com</div></div></a>
+      <a href="https://linkedin.com/in/karthikeya-gurram-59209726a" target="_blank" class="c-card reveal"><div class="c-icon">💼</div><div><div class="c-lbl">LinkedIn</div><div class="c-val">karthikeya-gurram</div></div></a>
+      <a href="https://github.com/karthikeyanetha1" target="_blank" class="c-card reveal"><div class="c-icon">🐙</div><div><div class="c-lbl">GitHub</div><div class="c-val">karthikeyanetha1</div></div></a>
+    </div>
+  </div>
+  <div class="cf-wrap reveal">
+    <div class="cf-title">Schedule a Site Visit</div>
+    <form id="contactForm">
+      <div class="cf-row">
+        <div class="cf-field"><label class="cf-label">Full Name</label><input class="cf-in" id="cfname" placeholder="Your name" required/></div>
+        <div class="cf-field"><label class="cf-label">Email</label><input class="cf-in" type="email" id="cfemail" placeholder="you@email.com" required/></div>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field"><label class="cf-label">Phone</label><input class="cf-in" type="tel" id="cfphone" placeholder="+91 98765 43210"/></div>
+        <div class="cf-field">
+          <label class="cf-label">Requirement</label>
+          <select class="cf-sel" id="cftopic">
+            <option>Buy a Property</option>
+            <option>Rent a Property</option>
+            <option>Sell / List Property</option>
+            <option>Investment Advice</option>
+            <option>NRI Services</option>
+          </select>
+        </div>
+      </div>
+      <div class="cf-field"><label class="cf-label">Message</label><textarea class="cf-ta" id="cfmsg" placeholder="Tell us your requirements — budget, location, BHK..." required></textarea></div>
+      <button type="submit" class="cf-sub" id="cfBtn">Send Enquiry →</button>
+      <div class="cf-msg" id="cfMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <a href="#" class="ft-logo"><div class="ft-logo-mark">🏛</div>Estate<span>Nova</span></a>
+      <div class="ft-desc">Hyderabad's most trusted real estate consultancy. 12 years of excellence, 18,000+ families served.</div>
+      <div class="ft-socs">
+        <a href="https://wa.me/918688496208" target="_blank" class="ft-soc">💬</a>
+        <a href="mailto:karthikeyanetha7@gmail.com" class="ft-soc">✉️</a>
+        <a href="https://linkedin.com/in/karthikeya-gurram-59209726a" target="_blank" class="ft-soc">💼</a>
+        <a href="https://github.com/karthikeyanetha1" target="_blank" class="ft-soc">🐙</a>
+      </div>
+    </div>
+    <div><div class="ft-col-t">Buy</div><ul class="ft-links"><li><a href="#listings">Apartments</a></li><li><a href="#listings">Villas</a></li><li><a href="#listings">Plots</a></li><li><a href="#listings">Commercial</a></li><li><a href="#listings">New Launch</a></li></ul></div>
+    <div><div class="ft-col-t">Company</div><ul class="ft-links"><li><a href="#agents">Our Agents</a></li><li><a href="#areas">Localities</a></li><li><a href="#contact">Career</a></li><li><a href="#contact">About Us</a></li><li><a href="#contact">Blog</a></li></ul></div>
+    <div><div class="ft-col-t">Contact</div><ul class="ft-links"><li><a href="tel:+918688496208">+91 86884 96208</a></li><li><a href="mailto:karthikeyanetha7@gmail.com">karthikeyanetha7@gmail.com</a></li><li><a href="https://wa.me/918688496208" target="_blank">WhatsApp Us</a></li><li><a href="https://codewithkweb.com" target="_blank">codewithkweb.com</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2025 EstateNova Realty Pvt. Ltd. RERA Reg: P02400001234.<br/>Built by <a href="https://codewithkweb.com" target="_blank">CodeWithK</a> · <a href="mailto:karthikeyanetha7@gmail.com">karthikeyanetha7@gmail.com</a> · <a href="tel:+918688496208">+91 86884 96208</a></div>
+    <div class="ft-certs"><span class="ft-cert">RERA</span><span class="ft-cert">CREDAI</span><span class="ft-cert">NAR India</span><span class="ft-cert">ISO 9001</span></div>
+  </div>
+</footer>
+
+<!-- PROPERTY MODAL -->
+<div class="modal-overlay" id="propModal">
+  <div class="prop-modal" id="propModalInner"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+emailjs.init("3tdUNyiRYlYZmRys7");
+
+// ── PROPERTY DATA ──
+const PROPS = [
+  {id:1,name:'Prestige Hillcrest Villa',type:'villa',cat:'sale',area:'Jubilee Hills',emoji:'🏰',bg:'pb1',bhk:5,bath:5,sqft:'6,200',price:'₹8.20 Cr',priceNum:820,status:'ps-sale',stText:'For Sale',imgs:12,desc:'A masterpiece of contemporary architecture set across three elegant floors. Features a private pool, home theatre, Italian marble flooring, and a landscaped garden. Vastu-compliant layout with premium fittings throughout.',amenities:'Pool · Gym · Club House · 3 Car Parking'},
+  {id:2,name:'Aparna Sarovar Grande 3BHK',type:'flat',cat:'sale',area:'Nallagandla',emoji:'🏢',bg:'pb2',bhk:3,bath:3,sqft:'1,850',price:'₹1.45 Cr',priceNum:145,status:'ps-new',stText:'New Launch',imgs:8,desc:'Premium gated community by Aparna Constructions. Features a 2-acre lake-facing landscape, rooftop infinity pool, co-working space, and 30,000 sq ft clubhouse. Just 10 minutes from HITEC City.',amenities:'Swimming Pool · Gym · Kids Play · 2 Parking'},
+  {id:3,name:'My Home Avatar 2BHK',type:'flat',cat:'rent',area:'Gachibowli',emoji:'🏠',bg:'pb3',bhk:2,bath:2,sqft:'1,210',price:'₹38,000/mo',priceNum:38,status:'ps-rent',stText:'For Rent',imgs:6,desc:'Fully furnished premium apartment in one of Hyderabad\'s most coveted IT corridor addresses. High-speed internet, modular kitchen, split ACs, and walk-in wardrobe. Ready to move immediately.',amenities:'Furnished · 24/7 Security · Gym · 1 Parking'},
+  {id:4,name:'Ramky One Korridor 3BHK',type:'flat',cat:'sale',area:'HITEC City',emoji:'🏗',bg:'pb4',bhk:3,bath:3,sqft:'1,980',price:'₹1.82 Cr',priceNum:182,status:'ps-sale',stText:'For Sale',imgs:9,desc:'Ultra-modern sky residences in the heart of HITEC City. Features double-height lobbies, sky garden on every 10th floor, and panoramic views of the Durgam Cheruvu lake. IGBC Green Gold certified.',amenities:'Sky Garden · EV Charging · Concierge · 2 Parking'},
+  {id:5,name:'Kokapet Greenfield Villa',type:'villa',cat:'sale',area:'Kokapet',emoji:'🌿',bg:'pb5',bhk:4,bath:4,sqft:'3,400',price:'₹3.60 Cr',priceNum:360,status:'ps-hot',stText:'🔥 Hot',imgs:11,desc:'Elegant independent villa in Hyderabad\'s fastest-growing locality. East-facing, Vastu-perfect layout. Private terrace garden, modular kitchen, and 4 premium car parks. RERA approved.',amenities:'Terrace Garden · Modular Kitchen · 4 Car Parking'},
+  {id:6,name:'Banjara Hills 200 Sq Yd Plot',type:'plot',cat:'sale',area:'Banjara Hills',emoji:'🗺',bg:'pb6',bhk:0,bath:0,sqft:'200 yd²',price:'₹5.40 Cr',priceNum:540,status:'ps-sale',stText:'For Sale',imgs:4,desc:'Prime residential plot on Road No. 12, Banjara Hills. All clear title, immediate registration. Surrounded by premium villas and within 5 minutes of Banjara Hills commercial strip. NA conversion done.',amenities:'Clear Title · NA Done · Corner Plot · Easy Access'},
+  {id:7,name:'Kondapur 1BHK Studio',type:'flat',cat:'rent',area:'Kondapur',emoji:'🏡',bg:'pb7',bhk:1,bath:1,sqft:'680',price:'₹18,500/mo',priceNum:18.5,status:'ps-rent',stText:'For Rent',imgs:5,desc:'Modern studio apartment perfectly suited for IT professionals. Fully furnished with high-speed fiber internet, premium appliances and located just 800m from Mindspace IT Park. Brokerage-free.',amenities:'Furnished · Fiber Internet · Gym · Brokerage Free'},
+  {id:8,name:'Kompally Duplex Villa',type:'villa',cat:'sale',area:'Kompally',emoji:'🏘',bg:'pb8',bhk:4,bath:4,sqft:'2,800',price:'₹2.20 Cr',priceNum:220,status:'ps-new',stText:'New Launch',imgs:7,desc:'Spacious G+1 duplex villa in a premium gated township. Features an open-plan living area, private garden, rooftop utility, and dedicated servant quarters. Township has 24/7 security and amenities.',amenities:'Gated Township · Garden · Rooftop · 2 Parking'},
+  {id:9,name:'Madhapur 3BHK Penthouse',type:'flat',cat:'sale',area:'Madhapur',emoji:'🌆',bg:'pb9',bhk:3,bath:4,sqft:'2,600',price:'₹2.95 Cr',priceNum:295,status:'ps-hot',stText:'🔥 Hot',imgs:10,desc:'Rare penthouse with 360-degree city views. Double-height ceilings, private terrace of 800 sq ft, imported fittings, and home automation. Walking distance to Cyber Towers and Inorbit Mall.',amenities:'Penthouse · Private Terrace · Home Automation · 2 Parking'},
+];
+
+let activeFilter='all';
+
+function fmt(p){return p}
+
+function renderProps(list){
+  const grid=document.getElementById('propsGrid');
+  if(!list.length){
+    grid.innerHTML='<p style="color:var(--muted);padding:40px;grid-column:span 3;text-align:center;font-size:14px">No properties found matching your criteria.</p>';
+    return;
+  }
+  grid.innerHTML=list.map((p,i)=>`
+    <div class="prop-card reveal" style="animation-delay:${i*60}ms" onclick="openModal(PROPS[${PROPS.indexOf(p)}])">
+      <div class="prop-img ${p.bg}">
+        <span class="prop-emoji">${p.emoji}</span>
+        <div class="prop-status ${p.status}">${p.stText}</div>
+        <button class="prop-wish" onclick="wish(this);event.stopPropagation()" title="Save">🤍</button>
+        <div class="prop-img-count">📷 ${p.imgs}</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type">${p.type==='flat'?'Apartment':p.type==='villa'?'Villa / House':p.type==='plot'?'Plot / Land':'Property'} · ${p.area}</div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc">📍 ${p.area}, Hyderabad</div>
+        <div class="prop-specs">
+          ${p.bhk>0?`<div class="pspec"><div class="pspec-val">${p.bhk}</div><div class="pspec-label">BHK</div></div>`:''}
+          ${p.bath>0?`<div class="pspec"><div class="pspec-val">${p.bath}</div><div class="pspec-label">Baths</div></div>`:''}
+          <div class="pspec"><div class="pspec-val">${p.sqft}</div><div class="pspec-label">Area</div></div>
+        </div>
+        <div class="prop-footer">
+          <div>
+            <div class="prop-price">${p.price}</div>
+            <div class="prop-price-sub">${p.cat==='rent'?'Monthly Rent':'Total Price'}</div>
+          </div>
+          <button class="prop-contact-btn" onclick="contactProp(event,'${p.name}','${p.price}')">Enquire →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  initReveal();
+}
+
+// ── FILTERS ──
+function filterCat(cat,el){
+  activeFilter=cat;
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const filtered=cat==='all'?PROPS:cat==='sale'?PROPS.filter(p=>p.cat==='sale'):cat==='rent'?PROPS.filter(p=>p.cat==='rent'):cat==='new'?PROPS.filter(p=>p.stText.includes('New')):PROPS.filter(p=>p.type===cat);
+  renderProps(filtered);
+}
+function sortProps(v){
+  let list=[...PROPS];
+  if(v==='low') list.sort((a,b)=>a.priceNum-b.priceNum);
+  else if(v==='high') list.sort((a,b)=>b.priceNum-a.priceNum);
+  else if(v==='area') list.sort((a,b)=>parseInt((b.sqft+'').replace(/[^0-9]/g,''))-parseInt((a.sqft+'').replace(/[^0-9]/g,'')));
+  renderProps(list);
+}
+function filterByArea(area){
+  const filtered=PROPS.filter(p=>p.area===area);
+  renderProps(filtered.length?filtered:PROPS);
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+  showToast('🏙 Showing properties in '+area);
+}
+function liveSearch(q){
+  if(!q){renderProps(PROPS);return;}
+  renderProps(PROPS.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.area.toLowerCase().includes(q.toLowerCase())||p.type.toLowerCase().includes(q.toLowerCase())));
+}
+function filterProps(){
+  const loc=document.getElementById('searchLoc').value.toLowerCase();
+  const type=document.getElementById('searchType').value;
+  const budget=parseInt(document.getElementById('searchBudget').value)||99999;
+  const bhk=document.getElementById('searchBHK').value;
+  let list=PROPS.filter(p=>{
+    if(loc && !p.name.toLowerCase().includes(loc) && !p.area.toLowerCase().includes(loc)) return false;
+    if(type && p.type!==type) return false;
+    if(budget<99999 && p.priceNum>budget) return false;
+    if(bhk && p.bhk!==parseInt(bhk)) return false;
+    return true;
+  });
+  renderProps(list);
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+function switchSearchTab(el){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── MODAL ──
+function openModal(p){
+  const inner=document.getElementById('propModalInner');
+  inner.innerHTML=`
+    <div class="pm-img-wrap">
+      <div class="pm-img ${p.bg}" style="font-size:80px">${p.emoji}</div>
+      <button class="pm-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="pm-body">
+      <div class="pm-eyebrow">${p.type==='flat'?'Apartment':p.type==='villa'?'Villa':p.type==='plot'?'Plot':'Property'} · ${p.stText}</div>
+      <div class="pm-title">${p.name}</div>
+      <div class="pm-loc">📍 ${p.area}, Hyderabad</div>
+      <div class="pm-specs">
+        ${p.bhk>0?`<div class="pms"><div class="pms-val">${p.bhk} BHK</div><div class="pms-lbl">Bedrooms</div></div>`:''}
+        ${p.bath>0?`<div class="pms"><div class="pms-val">${p.bath}</div><div class="pms-lbl">Bathrooms</div></div>`:''}
+        <div class="pms"><div class="pms-val">${p.sqft}</div><div class="pms-lbl">Area</div></div>
+        <div class="pms"><div class="pms-val">${p.imgs}</div><div class="pms-lbl">Photos</div></div>
+      </div>
+      <p class="pm-desc">${p.desc}</p>
+      <div style="background:var(--cream);border-radius:8px;padding:14px 18px;margin-bottom:22px;font-size:13px;color:var(--muted)">
+        <strong style="color:var(--charcoal);display:block;margin-bottom:4px;font-size:12px;letter-spacing:1px;text-transform:uppercase">Amenities</strong>
+        ${p.amenities}
+      </div>
+      <div class="pm-price-row">
+        <div class="pm-price">${p.price}</div>
+        <div style="font-size:12px;color:var(--muted)">${p.cat==='rent'?'Monthly Rent':'Total Price · Negotiable'}</div>
+      </div>
+      <div class="pm-actions">
+        <button class="pm-btn-primary" onclick="contactProp(event,'${p.name}','${p.price}')">📞 Book Site Visit</button>
+        <a href="https://wa.me/918688496208?text=Hi, I'm interested in ${encodeURIComponent(p.name)} in ${p.area} at ${p.price}. Please share more details." target="_blank" class="pm-btn-ghost">💬 WhatsApp Agent</a>
+      </div>
+    </div>`;
+  document.getElementById('propModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('propModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('propModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function contactProp(e,name,price){
+  e.stopPropagation();
+  window.open(`https://wa.me/918688496208?text=Hi, I'm interested in ${encodeURIComponent(name)} at ${encodeURIComponent(price)}. Please connect me with an agent.`,'_blank');
+  showToast('💬 Opening WhatsApp...');
+}
+function wish(btn){
+  btn.classList.toggle('saved');
+  btn.textContent=btn.classList.contains('saved')?'❤️':'🤍';
+  showToast(btn.classList.contains('saved')?'❤️ Saved to wishlist':'Removed from wishlist');
+}
+
+// ── CONTACT FORM ──
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('cfBtn'),msg=document.getElementById('cfMsg');
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    await emailjs.send("service_pwkfbys","template_clvsbvr",{
+      from_name:document.getElementById('cfname').value,
+      from_email:document.getElementById('cfemail').value,
+      phone:document.getElementById('cfphone').value,
+      website:'EstateNova · '+document.getElementById('cftopic').value,
+      message:document.getElementById('cfmsg').value,
+    });
+    msg.className='cf-msg ok';msg.textContent='✅ Enquiry sent! An agent will call you within 2 hours.';msg.style.display='block';this.reset();
+  }catch(err){
+    msg.className='cf-msg err';msg.textContent='❌ Failed to send. Please WhatsApp us at +91 86884 96208';msg.style.display='block';
+  }
+  btn.disabled=false;btn.textContent='Send Enquiry →';
+});
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+function scrollTo(id){document.querySelector(id).scrollIntoView({behavior:'smooth'});}
+
+// ── REVEAL ──
+function initReveal(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),i*70);obs.unobserve(e.target);}
+    });
+  },{threshold:0.07});
+  document.querySelectorAll('.reveal:not(.show)').forEach(el=>obs.observe(el));
+}
+
+renderProps(PROPS);
+initReveal();
+</script>
+</body>
+</html>
